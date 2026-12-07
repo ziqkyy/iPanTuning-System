@@ -1,0 +1,13 @@
+{
+    "max_words": 10000,
+    "max_len": 80,
+    "embedding_dim": 64,
+    "classes": [
+        "Agama & Spiritual",
+        "Budi & Adab",
+        "Cinta & Kasih Sayang",
+        "Jenaka",
+        "Nasihat & Moral",
+        "Peribahasa & Kiasan"
+    ]
+}

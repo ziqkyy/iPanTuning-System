@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPanTuning - Login</title>
+    <!-- Importing FontAwesome for the input icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Importing a clean sans-serif font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Base Reset & Background */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #dfd9c9 0%, #f8f5ee 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Main Container - GLASSY, GLOSSY & SHADOWY */
+      .main-container {
+        display: flex;
+        width: 850px;
+        height: 520px;
+
+        background: rgba(250, 250, 248, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 12px;
+
+        box-shadow:
+          0 25px 45px rgba(0, 0, 0, 0.15),
+          inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+        overflow: hidden;
+      }
+
+      /* Left Panel - Transparent for the glass effect */
+      .left-panel {
+        flex: 1.1;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        gap: 0px;
+        border-right: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      /* Identical Logo & Image styling to your Register page */
+      .company-logo {
+        max-height: 200px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .main-infographic {
+        max-width: 100%;
+        max-height: calc(100% - 90px);
+        object-fit: contain;
+        margin-top: -30px;
+      }
+
+      /* Right Panel - Form */
+      .right-panel {
+        flex: 1;
+        background-color: rgba(255, 255, 255, 0.65);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header with Authentic Songket Pattern */
+      .form-header {
+        background-color: #1b3c2a;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 0 l14 14 l-14 14 l-14 -14 z' fill='none' stroke='%23C5A46D' stroke-width='1' opacity='0.4'/%3E%3Cpath d='M14 5 l9 9 l-9 9 l-9 -9 z' fill='none' stroke='%23C5A46D' stroke-width='0.5' opacity='0.5'/%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%23C5A46D' opacity='0.7'/%3E%3C/svg%3E");
+        color: #ffffff;
+        text-align: center;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: 600;
+        border-top-right-radius: 12px;
+      }
+
+      .form-body {
+        padding: 35px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .form-group label {
+        font-size: 13px;
+        color: #333333;
+        font-weight: 600;
+      }
+
+      /* Input Wrapper with Authentic Pattern */
+      .input-wrapper {
+        display: flex;
+        align-items: center;
+        background-color: #244130;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 0 l14 14 l-14 14 l-14 -14 z' fill='none' stroke='%23C5A46D' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M14 5 l9 9 l-9 9 l-9 -9 z' fill='none' stroke='%23C5A46D' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%23C5A46D' opacity='0.4'/%3E%3C/svg%3E");
+        border-radius: 6px;
+        padding: 8px 12px;
+        overflow: hidden;
+        border: 1px solid rgba(27, 60, 42, 0.5);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      .input-wrapper i {
+        color: #c5a46d;
+        font-size: 14px;
+        margin-right: 12px;
+        width: 16px;
+        text-align: center;
+      }
+      .input-wrapper input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #e2e8e4;
+        width: 100%;
+        font-size: 14px;
+      }
+      .input-wrapper input::placeholder {
+        color: #7b9585;
+      }
+
+      /* Log In Button */
+      .btn-login {
+        background-color: #163c6d;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 15px;
+        box-shadow: 0 4px 10px rgba(22, 60, 109, 0.3);
+        transition: all 0.2s;
+      }
+      .btn-login:hover {
+        background-color: #102d52;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(22, 60, 109, 0.4);
+      }
+
+      /* Footer */
+      .form-footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+      .login-text {
+        color: #8c6a00;
+      }
+      .login-link {
+        color: #163c6d;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Left Panel: Images -->
+      <div class="left-panel">
+        <!-- 1. YOUR COMPANY LOGO -->
+        <img
+          src="company_logo.png"
+          alt="iPanTuning Logo"
+          class="company-logo"
+        />
+
+        <!-- 2. THE MAIN INFOGRAPHIC -->
+        <img
+          src="logo_1.png"
+          alt="Pantun AI Process"
+          class="main-infographic"
+        />
+      </div>
+
+      <!-- Right Panel: Login Form -->
+      <div class="right-panel">
+        <div class="form-header">User Login</div>
+
+        <div class="form-body">
+          <!-- Username / Email -->
+          <div class="form-group">
+            <label>Username or Email Address</label>
+            <div class="input-wrapper">
+              <i class="far fa-user-circle"></i>
+              <input
+                id="loginIdentifier"
+                type="text"
+                placeholder="Username or Email Address"
+              />
+            </div>
+          </div>
+
+          <!-- Password 1 -->
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-unlock-alt"></i>
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="Password"
+              />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button class="btn-login" onclick="loginUser()">Log In</button>
+
+          <!-- Footer Link -->
+          <div class="form-footer">
+            <span class="login-text">Don't have an account?</span>
+            <a href="register.html" class="login-link">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      async function loginUser() {
+        const identifier = document.getElementById("loginIdentifier").value;
+        const password = document.getElementById("loginPassword").value;
+
+        const response = await fetch("http://127.0.0.1:5000/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            identifier: identifier,
+            password: password,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.status === "success") {
+          localStorage.setItem("ipantuning_user", JSON.stringify(data.user));
+          alert("Login successful. Welcome, " + data.user.name + "!");
+          window.location.href = "dashboard.html";
+        } else {
+          alert(data.message);
+        }
+      }
+    </script>
+  </body>
+</html>

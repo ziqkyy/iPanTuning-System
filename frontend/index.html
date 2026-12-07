@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <title>iPanTuning CNN Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 700px;
+        margin: 40px auto;
+        background: #f5f5f5;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      textarea {
+        width: 100%;
+        height: 150px;
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      button {
+        margin-top: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>iPanTuning CNN Classification</h1>
+
+    <p>Enter Malay pantun:</p>
+
+    <textarea
+      id="pantunInput"
+      placeholder="Masukkan pantun di sini..."
+    ></textarea>
+
+    <br />
+
+    <button onclick="classifyPantun()">Classify using CNN</button>
+
+    <div class="result" id="resultBox" style="display: none">
+      <h2>Result</h2>
+      <p><b>Predicted Theme:</b> <span id="theme"></span></p>
+      <p><b>Confidence:</b> <span id="confidence"></span></p>
+      <p><b>Explanation:</b> <span id="explanation"></span></p>
+
+      <h3>Probability Breakdown</h3>
+      <pre id="probabilities"></pre>
+    </div>
+
+    <script>
+      async function classifyPantun() {
+        const pantun = document.getElementById("pantunInput").value;
+
+        if (pantun.trim() === "") {
+          alert("Please enter pantun text first.");
+          return;
+        }
+
+        const response = await fetch("http://127.0.0.1:5000/api/predict/cnn", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            pantun: pantun,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.status === "success") {
+          const result = data.result;
+
+          document.getElementById("resultBox").style.display = "block";
+          document.getElementById("theme").innerText = result.predicted_theme;
+          document.getElementById("confidence").innerText =
+            (result.confidence * 100).toFixed(2) + "%";
+          document.getElementById("explanation").innerText = result.explanation;
+          document.getElementById("probabilities").innerText = JSON.stringify(
+            result.probabilities,
+            null,
+            2,
+          );
+        } else {
+          alert(data.message);
+        }
+      }
+    </script>
+  </body>
+</html>
