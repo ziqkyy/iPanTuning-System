@@ -1,110 +1,94 @@
-# iPantuning
+<div align="center">
+  <img src="screenshots/Logo.png" alt="iPantuning Logo" width="200" />
 
-![iPantuning](screenshots/Logo.png)
+  <h1>📜 iPantuning</h1>
 
-iPantuning is a group project developed by a team of four students as part of a university course project. The system was created to classify traditional Malay pantun into different themes using machine learning and deep learning techniques.
+  <p>
+    <b>A machine learning system designed to classify traditional Malay pantun into specific themes.</b>
+  </p>
 
-The project combines a **1D Convolutional Neural Network (1D-CNN)** and **Naive Bayes** model with a Flask backend, MySQL database, and web-based frontend.
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+    <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  </p>
+</div>
 
-## Project Objective
+---
 
-The main objective of iPantuning is to provide a simple system that can analyze a four-line Malay pantun and predict its most suitable theme.
+## 📖 About The Project
 
-The system also provides supporting features such as user registration, login, pantun library management, classification history, and data export.
+**iPantuning** is a university team project developed by four students to classify four-line traditional Malay pantun into six distinct themes. 
 
-## Main Features
+The system utilizes both a **1D Convolutional Neural Network (1D-CNN)** and a **Naive Bayes** model, integrated into a Flask backend and a web-based user interface. Beyond classification, the application serves as a complete pantun management system with user authentication, a searchable library, classification history, and data export capabilities.
 
-* Pantun theme classification using **1D-CNN**
-* Pantun theme classification using **Naive Bayes**
-* Confidence score for CNN predictions
-* User registration and login
-* Pantun library
-* Search and theme filtering
-* Classification history
-* Add classified pantun into the library
-* Pantun library statistics
-* CSV export
-* MySQL database integration
-* Web-based user interface
+---
 
-## Machine Learning Models
+## ✨ Key Features
 
-### 1D-CNN
+### 🧠 Machine Learning Integration
+- **Dual-Model Classification:** Predict themes using either 1D-CNN or Naive Bayes.
+- **Confidence Scoring:** Real-time prediction confidence metrics for the CNN model.
 
-The CNN model processes the pantun text after preprocessing and tokenization.
+### 📚 Pantun Management
+- **Interactive Library:** Search, filter by theme, and view a comprehensive library of Malay pantun.
+- **Classification History:** Track past classifications and add newly classified pantun directly to the library.
+- **Data Export:** Export library statistics and pantun data directly to CSV.
 
-The training process includes:
+### 👤 User Features
+- **Authentication:** Secure user registration and login system.
+- **Web Dashboard:** Clean, intuitive UI for submitting text and viewing classification results.
 
-* Text cleaning
-* Combining four pantun lines
-* Tokenization
-* Sequence padding
-* Label encoding
-* Train/test splitting
-* Class weighting
-* 1D convolution
-* Global max pooling
-* Dropout layers
-* Softmax classification
+---
 
-The trained model and supporting files are stored inside the `models` directory.
+## 🔬 Machine Learning Models
 
-### Naive Bayes
+### 1D-CNN (Deep Learning)
+Processes raw pantun text through a specialized pipeline:
+- **Preprocessing:** Text cleaning, line combination, tokenization, sequence padding, and label encoding.
+- **Architecture:** 1D convolution layer, global max pooling, dropout layers, and softmax classification.
+- **Optimization:** Utilizes class weighting for balanced training.
 
-The Naive Bayes model uses:
+### Naive Bayes (Machine Learning)
+A traditional, robust approach for text classification:
+- **Preprocessing:** TF-IDF vectorization utilizing unigram and bigram features.
+- **Algorithm:** Multinomial Naive Bayes evaluated via accuracy metrics, classification reports, and confusion matrices.
 
-* Text preprocessing
-* TF-IDF vectorization
-* Unigram and bigram features
-* Multinomial Naive Bayes
-* Train/test splitting
-* Accuracy evaluation
-* Classification report
-* Confusion matrix
+*Both trained models, configurations, and vectorizers are stored in the `models/` directory.*
 
-Both models are included in the project for pantun theme classification and model comparison.
+---
 
-## Technologies Used
+## 🧰 Tech Stack
 
-### Backend
+| Category | Technologies |
+| :--- | :--- |
+| **Backend & ML** | Python, Flask, Flask-CORS, TensorFlow, Keras, Scikit-learn, Joblib |
+| **Data Processing** | NumPy, Pandas, Microsoft Excel, OpenPyXL |
+| **Frontend** | HTML, CSS, JavaScript |
+| **Database** | MySQL (XAMPP), MySQL Connector |
 
-* Python
-* Flask
-* Flask-CORS
-* TensorFlow
-* Keras
-* Scikit-learn
-* NumPy
-* Pandas
-* Joblib
-* MySQL Connector
+---
 
-### Frontend
+## 🖼️ Gallery
 
-* HTML
-* CSS
-* JavaScript
+#### Dashboard Views
+- **Main Dashboard:** <br> <img src="screenshots/dashboard.png" width="700" />
+- **Pantun Library:** <br> <img src="screenshots/library.png" width="700" />
 
-### Database
+#### Classification Process
+- **Input Submission:** <br> <img src="screenshots/classify.png" width="700" />
+- **Analysis Results:** <br> <img src="screenshots/result.png" width="700" />
 
-* MySQL
-* XAMPP
+---
 
-### Data Processing
-
-* Microsoft Excel
-* Pandas
-* OpenPyXL
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
 iPantuning/
-│
 ├── backend/
 │   ├── data/
 │   │   └── Klasifikasi_Pantun_6_Tema_Baharu.xlsx
-│   │
 │   ├── models/
 │   │   ├── cnn_config.json
 │   │   ├── cnn_model.keras
@@ -112,16 +96,13 @@ iPantuning/
 │   │   ├── naive_bayes.pkl
 │   │   ├── tfidf.pkl
 │   │   └── tokenizer.pkl
-│   │
 │   ├── services/
 │   │   ├── predict_nb.py
 │   │   └── preprocessing.py
-│   │
 │   ├── app.py
 │   ├── import_excel_to_mysql.py
 │   ├── train_cnn.py
 │   └── train_nb.py
-│
 ├── frontend/
 │   ├── dashboard.html
 │   ├── index.html
@@ -130,133 +111,7 @@ iPantuning/
 │   ├── register.html
 │   ├── result.html
 │   └── images/
-│
 ├── database/
 │   └── ipantuning.sql
-│
 ├── requirements.txt
 └── README.md
-```
-
-## Installation
-
-Install the required Python packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Database Setup
-
-The project uses a MySQL database named:
-
-```text
-ipantuning
-```
-
-The database structure can be imported using:
-
-```text
-database/ipantuning.sql
-```
-
-The backend currently uses a local MySQL configuration with:
-
-```text
-Host: localhost
-User: root
-Database: ipantuning
-```
-
-Users may need to update the database configuration in `app.py` depending on their local MySQL setup.
-
-## Running the Project
-
-Start the Flask backend from the backend directory:
-
-```bash
-python app.py
-```
-
-The backend runs on:
-
-```text
-http://localhost:5000
-```
-
-The frontend HTML files can then be opened or served locally.
-
-## Model Training
-
-To retrain the CNN model:
-
-```bash
-python train_cnn.py
-```
-
-To retrain the Naive Bayes model:
-
-```bash
-python train_nb.py
-```
-
-The trained models will be saved inside the `models` directory.
-
-## Dataset
-
-The project uses a dataset containing Malay pantun grouped into six themes.
-
-The dataset is stored inside:
-
-```text
-backend/data/
-```
-
-The dataset is also used to populate the MySQL pantun library through the `import_excel_to_mysql.py` script.
-
-## Team Project
-
-iPantuning was developed collaboratively by a team of **four students**.
-
-The project involved different areas including:
-
-* Machine learning and deep learning
-* Backend development
-* Frontend development
-* Database integration
-* Data preparation
-* Model training and evaluation
-* System testing
-
-Individual contributions may vary between team members.
-
-## Purpose
-
-This repository is shared for academic portfolio and learning purposes. It demonstrates the use of machine learning, deep learning, web development, and database technologies in a complete classification system.
-
-## Screenshots
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Pantun Classification 
-![Classification Result](screenshots/classify.png)
-
-### Classification Result
-![Classification Result](screenshots/result.png)
-
-### Pantun Library
-![Pantun Library](screenshots/library.png)
-
-## Feedback
-
-Feedback and suggestions are welcome.
-
-Feel free to open an **Issue** if you have suggestions regarding:
-
-* Model performance
-* Pantun classification
-* User interface
-* Database structure
-* System architecture
-* Future improvements
