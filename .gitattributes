@@ -1,0 +1,2 @@
+# Count the Python back end as the main language; the HTML pages (with their inline CSS / JS) are the front end.
+*.html linguist-detectable=false
